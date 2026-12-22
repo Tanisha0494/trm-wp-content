@@ -196,6 +196,8 @@ function cw_post_type_project() {
 	'custom-fields', // custom fields
 	'revisions', // post revisions
 	'post-formats', // post formats
+	'page-attributes',
+	'revisions'
 	);
 
 	$labels = array(
@@ -220,10 +222,10 @@ function cw_post_type_project() {
 	'query_var' => true,
 	'rewrite' => array('slug' => 'projects'),
 	'has_archive' => true,
-	'hierarchical' => false,
+	'hierarchical' => true,
 	'publicly_queryable' => true,
 	'show_in_rest' => true,
-    'taxonomies' => array( 'category' ),
+    'taxonomies' => array( 'category' )
 	);
 
 	register_post_type('project', $args);
@@ -265,7 +267,7 @@ while ( $port_query->have_posts() ) : $port_query->the_post();?>
 	<section class="project archive-project" style="background-image:url(<?php the_post_thumbnail_url(); ?>)"><h2><a href="<?php the_permalink(); ?>"> <?php the_title(); ?> </a></h2></section>
 
 	<?php endwhile; ?>
-
+<section><a href="<?php echo esc_url( home_url( '/' ) ); ?>projects" class="more-btn">View More Projects</a></section>
 </div>
 
 <?php } 
@@ -289,3 +291,17 @@ wp_enqueue_script( 'jquery' );
 }
 add_action('wp_enqueue_scripts', 'my_scripts_method');
 
+function include_cpt_in_categories( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_category() ) {
+        $query->set( 'post_type', array( 'post', 'project' ) );
+    }
+}
+add_action( 'pre_get_posts', 'include_cpt_in_categories' );
+
+
+function trm_portfolio_register_nav_menu(){
+		register_nav_menus( array(
+	    	'archive-menu' => __( 'Archive Menu', 'text_domain' ),
+		) );
+	}
+add_action( 'after_setup_theme', 'trm_portfolio_register_nav_menu', 0 );

@@ -15,15 +15,20 @@ get_header();
 		<?php if ( have_posts() ) : ?>
 
 			<header class="page-header">
+				<p class="breadcrumb-wrap" style="margin-top:.75em"><a href="/" class="breadcrumb">Home</a> / <strong>Projects</strong> </p>
+				<h1 class="entry-title"><?php post_type_archive_title(); ?></h1>
 				<?php
-				post_type_archive_title( '<h1 class="entry-title">', '</h1>' );
 				the_archive_description( '<div class="archive-description">', '</div>' );
 				?>
-				<nav id="project-filters">
-					<a href="#" class="gd">Graphic Design</a>
-					<a href="#" class="wd">Web Design</a>
-					<a href="#" class="wdv">Web Development</a>
-					<a href="#" class="reset">Reset Filter</a>
+				<nav id="project-nav" class="p-navigation">
+					<?php
+					wp_nav_menu(
+						array(
+							'theme_location' => 'archive-menu',
+							'menu_id'        => 'archive-menu',
+						)
+					);
+					?>
 				</nav>
 			</header><!-- .page-header -->
 			<div class="projects">
@@ -61,54 +66,6 @@ get_header();
 		?>
 		</div>
 	</main><!-- #main -->
-<script>
-jQuery(function ($) {
-
-    $(".archive-project").each(function(){
-		//console.log($(this).data("skills"));
-		
-		$data = $(this).data("skills");
-		$data_arr = $data.split(", ");
-
-
-		
-	});
-
-	$("#project-filters a").on("click", function(){
-		
-		$(this).addClass("active");
-		$(this).siblings().removeClass("active");
-
-		$(".reset").css({"display": "block"});
-
-		$active_filter = $("#project-filters a.active").text();
-
-		$(".archive-project").each(function(){
-			
-			$data = $(this).data("skills");
-			$data_arr = $data.split(", ");
-
-			if( $active_filter != "Reset Filter"){
-				if( $.inArray($active_filter, $data_arr) !== -1 ){
-					$(this).css({"display":"flex"});
-				}else{
-					$(this).css({"display":"none"});
-					
-				}
-			}else{
-				$(this).css({"display":"flex"});
-				$(".reset").css({"display":"none"});
-			}
-
-			
-
-
-			//console.log($data_arr);
-			
-		});
-	});
-});
-</script>
 <?php
 get_sidebar();
 get_footer();

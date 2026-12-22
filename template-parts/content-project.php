@@ -38,7 +38,7 @@
 	
 
 	<div class="entry-content">
-		<section class="overview yllw-bg">
+		<section class="overview">
 
 		
 		
