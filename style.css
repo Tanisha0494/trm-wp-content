@@ -1204,7 +1204,7 @@ p.po-services-header {
 .nav-next a {
     display: inline-block;
     background: #3a3227;
-    color: #f5e8c9;
+    color: #fff;
     padding: 10px 30px;
     border-radius: 3px;
     text-decoration: none;
@@ -1214,7 +1214,7 @@ p.po-services-header {
 
 .nav-previous a:hover,
 .nav-next a:hover {
-	background:#f5e8c9;
+	background:#fff;
 	color:#3a3227;
 	border:2px solid #3a3227;
 } 
