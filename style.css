@@ -1114,6 +1114,10 @@ button.menu-toggle:hover,.toggled button.menu-toggle {
     margin: 40px 0 20px;
 }
 
+section.more-section {
+    text-align: center;
+}
+
 
 /* -----------------------
 == PROJECTS OVERVIEW STYLES

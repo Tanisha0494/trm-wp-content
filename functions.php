@@ -267,8 +267,9 @@ while ( $port_query->have_posts() ) : $port_query->the_post();?>
 	<section class="project archive-project" style="background-image:url(<?php the_post_thumbnail_url(); ?>)"><h2><a href="<?php the_permalink(); ?>"> <?php the_title(); ?> </a></h2></section>
 
 	<?php endwhile; ?>
-<section><a href="<?php echo esc_url( home_url( '/' ) ); ?>projects" class="more-btn">View More Projects</a></section>
 </div>
+
+<section class="more-section"><a href="<?php echo esc_url( home_url( '/' ) ); ?>projects" class="more-btn">View More Projects</a></section>
 
 <?php } 
 return ob_get_clean(); }
